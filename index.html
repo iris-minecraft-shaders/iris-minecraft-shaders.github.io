@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Iris Shaders Minecraft Mod Download | OptiFine Shader Support & FPS Boost</title>
+
+<meta name="description" content="Download Iris Shaders for Minecraft. Open-source shader loader with OptiFine pack compatibility, Sodium integration, Fabric and NeoForge support, and higher frame rates than OptiFine.">
+
+<meta name="keywords" content="Iris Shaders, Iris Minecraft Mod, Iris Shaders Download, Minecraft Shader Loader, OptiFine Alternative, Fabric Shaders, Sodium Shaders, Iris Windows">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="Iris Shaders Minecraft Mod">
+<meta name="theme-color" content="#0a0a1a">
+
+<link rel="canonical" href="https://iris-minecraft-shaders.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Iris Shaders Minecraft Mod Download">
+<meta property="og:description" content="Open-source shader loader with OptiFine compatibility and Sodium performance.">
+<meta property="og:url" content="https://iris-minecraft-shaders.github.io/">
+<meta property="og:image" content="https://iris-minecraft-shaders.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Iris Shaders Minecraft Mod Download">
+<meta name="twitter:description" content="Shader support for Fabric and NeoForge with OptiFine pack compatibility.">
+<meta name="twitter:image" content="https://iris-minecraft-shaders.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Iris Shaders",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Windows 10, Windows 11",
+  "description":"Iris Shaders is an open-source shader mod for Minecraft that loads OptiFine-format shader packs with Sodium performance.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "url":"https://iris-minecraft-shaders.github.io/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#0a0a1a;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#818cf835,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#c084fc35,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(10,10,26,.8);
+  border-bottom:1px solid rgba(129,140,248,.15);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#a5b4fc,#c084fc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#c7d2fe;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+.download-btn{
+  background:linear-gradient(135deg,#4f46e5,#9333ea);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(79,70,229,.35);
+}
+
+.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}
+
+.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(to right,#a5b4fc,#c084fc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#4f46e5,#9333ea);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(79,70,229,.35);
+}
+
+.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(129,140,248,.15);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#818cf8;
+}
+
+.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+  background:linear-gradient(to right,#a5b4fc,#c084fc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+  color:#94a3b8;
+  font-size:0.9rem;
+}
+
+section{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}
+
+.section-sub{
+  text-align:center;
+  color:#cbd5e1;
+  max-width:900px;
+  margin:auto auto 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(129,140,248,.15);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}
+
+.feature:hover{
+  transform:translateY(-5px);
+  border-color:#c084fc;
+}
+
+.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+  color:#c7d2fe;
+}
+
+.feature p{
+  color:#cbd5e1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(129,140,248,.15);
+  border-radius:24px;
+  padding:35px;
+}
+
+.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:rgba(129,140,248,.15);
+}
+
+.step h3{
+  margin-bottom:12px;
+  font-size:1.1rem;
+  color:#c7d2fe;
+}
+
+.step p{
+  color:#cbd5e1;
+  font-size:0.95rem;
+}
+
+.faq{
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(129,140,248,.15);
+}
+
+.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#c7d2fe;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#cbd5e1;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(129,140,248,.15);
+  text-align:center;
+  color:#64748b;
+}
+
+.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}
+
+.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#4f46e5,#9333ea);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(79,70,229,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+Iris Shaders
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://a777.lt/zi5nhn" class="download-btn">
+Download
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Download <span class="gradient">Iris Shaders</span><br>
+For Minecraft
+</h1>
+
+<p>
+Iris Shaders is a free and open-source shader loader for Minecraft that lets you run your favorite OptiFine-format shader packs on modern versions of the game. When paired with Sodium, Iris delivers significantly higher frame rates than OptiFine while maintaining full compatibility with the wider modding ecosystem. It supports Fabric down to 1.16 and NeoForge from 1.21.1 onward.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://a777.lt/zi5nhn" class="btn primary">
+Download Iris Shaders
+</a>
+
+<a href="#features" class="btn secondary">
+Explore Features
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>OptiFine Packs</h3>
+<p>Direct Compatibility</p>
+</div>
+
+<div class="stat-card">
+<h3>Sodium</h3>
+<p>Required Dependency</p>
+</div>
+
+<div class="stat-card">
+<h3>Fabric</h3>
+<p>Recommended Loader</p>
+</div>
+
+<div class="stat-card">
+<h3>Free</h3>
+<p>Open Source & No Cost</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">
+Iris Shaders Features
+</h2>
+
+<p class="section-sub">
+Iris was built to fill a gap in the Minecraft shader community: an open-source loader that works with existing OptiFine packs while delivering performance that OptiFine alone cannot match.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>OptiFine Shader Compatibility</h3>
+
+<p>
+All existing ShadersMod and OptiFine shader packs should work on Iris without modification. The transition from OptiFine to Iris is seamless for the vast majority of popular packs.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Sodium Integration</h3>
+
+<p>
+Iris requires Sodium as a dependency. Together they form a complete rendering pipeline that fully utilizes your graphics card, making shaders playable on hardware that would struggle with OptiFine.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Fabric & NeoForge Support</h3>
+
+<p>
+Iris supports Fabric on 1.16.5 and higher, and NeoForge on 1.21.1 and higher. Forge is not officially supported, though an unofficial Oculus port exists for older Forge versions.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Performance Over OptiFine</h3>
+
+<p>
+Iris with Sodium regularly delivers better frame rates than OptiFine, both with and without shaders enabled. The rendering overhead added by Iris is only 10-15% compared to vanilla.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Shader Pack Options Menu</h3>
+
+<p>
+Press "O" in-game to open the shader selection menu. Install packs by dragging and dropping them into the game or placing them in the shaderpacks folder. Adjust individual settings from the same menu.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Broad Shader Support</h3>
+
+<p>
+Tested and working packs include BSL, Complementary Reimagined, SEUS Renewed, Sildur's Vibrant, MakeUp Ultra Fast, and many more. Most packs designed for Iris support are compatible out of the box.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+What Is Iris Shaders?
+</h2>
+
+<p class="section-sub">
+Iris Shaders is not a shader pack itself. It is the loader that lets Minecraft understand and run shader packs, replacing the shader-handling components of OptiFine with a modern, open-source implementation.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Shader Loader, Not Shader Pack</h3>
+
+<p>
+Iris loads shader packs written in the OptiFine format. You still need to download a shader pack (like BSL or Complementary) separately. Iris handles the rendering pipeline that makes those packs work.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Open Source Alternative</h3>
+
+<p>
+Iris is fully open source under the GNU LGPL v3.0 license. Unlike OptiFine's closed-source nature, anyone can inspect, modify, and contribute to Iris's code.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>System Requirements</h3>
+
+<p>
+A modern GPU with OpenGL 4.0+ support is recommended. At least 8GB of system RAM and 1-2GB of free storage for shader packs. Expect 30-60 FPS depending on shader quality and hardware.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">
+How To Install Iris Shaders
+</h2>
+
+<p class="section-sub">
+Iris requires Fabric (or NeoForge on 1.21.1+) and Sodium. The installation process is straightforward once the mod loader is set up.
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+
+<h3>Install Fabric Loader</h3>
+
+<p>
+Download and run the Fabric installer for your Minecraft version. Fabric is the recommended loader for Iris and is lighter than Forge.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+
+<h3>Install Sodium & Iris</h3>
+
+<p>
+Place both the Sodium and Iris .jar files into your mods folder. Sodium is a mandatory dependency — Iris will not function without it.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+
+<h3>Download a Shader Pack</h3>
+
+<p>
+Choose a shader pack like BSL, Complementary Reimagined, or Sildur's Vibrant. Download the .zip file and place it in the shaderpacks folder.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+
+<h3>Enable In-Game</h3>
+
+<p>
+Launch Minecraft with the Fabric profile. Press "O" to open the shader menu, select your pack, and click Apply. Adjust settings from the same menu.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Why Iris Is Popular
+</h2>
+
+<p class="section-sub">
+Iris has become the standard shader solution for Fabric users because it delivers OptiFine compatibility without OptiFine's performance and modding limitations.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Faster Updates</h3>
+
+<p>
+Iris updates quickly after new Minecraft releases. The open-source nature and modern codebase make it easier to port to new versions than OptiFine.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Modpack Compatibility</h3>
+
+<p>
+Iris is designed to work alongside other mods. Sodium-friendly modpacks often include Iris by default, and compatibility issues are rare when using the recommended setup.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Active Development</h3>
+
+<p>
+The Iris team regularly releases updates with new features, bug fixes, and expanded shader pack support. Recent versions added PBR texture support and improved shader options.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Common Iris Shaders Problems
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Shaders Not Showing</h3>
+
+<p>
+Check that Iris and Sodium are both installed and that you are launching the Fabric profile. Verify that shader packs are in the correct shaderpacks folder.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Low Performance with Shaders</h3>
+
+<p>
+Try a lower shader quality preset, reduce render distance, or disable expensive effects like volumetric clouds and path-traced lighting. Ensure your GPU drivers are up to date.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Forge Compatibility</h3>
+
+<p>
+Iris does not support Forge. If you must use Forge on 1.20.1 or below, the unofficial Oculus port is available. For NeoForge 1.21.1+, Iris is officially supported.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Is Iris Shaders Safe?
+</h2>
+
+<p class="section-sub">
+Iris is open-source, widely used, and developed by a reputable team. It does not contain malware or modify game files outside its intended scope.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Open Source</h3>
+
+<p>
+Iris's source code is publicly available on GitHub. The community can review changes and report issues, ensuring transparency.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>No Game File Modification</h3>
+
+<p>
+Iris operates as a mod through Fabric or NeoForge. It does not patch or replace Minecraft's core files on disk.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Widely Trusted</h3>
+
+<p>
+Iris is included in many popular modpacks and is the recommended shader solution for Fabric users across the community.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+Frequently Asked Questions
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is Iris Shaders free?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. Iris is completely free and open-source. There are no premium versions or paid features.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Does Iris work with OptiFine shader packs?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. Iris was designed to be backward compatible with OptiFine-format shader packs. Most popular packs like BSL, Complementary, and SEUS work without modification.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Do I need Sodium to use Iris?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. Sodium is a mandatory dependency for Iris. The two mods are designed to work together as a complete rendering pipeline.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Does Iris work on Forge?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Iris does not officially support Forge. It supports Fabric and Quilt down to 1.16, and NeoForge from 1.21.1. For older Forge versions, the unofficial Oculus port is available.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Disclaimer
+</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>
+Iris Shaders is an independent open-source mod developed by the Iris Shaders team. This website is an informational resource and is not the official Iris project page. For official downloads and documentation, visit the Iris GitHub repository or its Modrinth and CurseForge pages.
+</p>
+
+<br>
+
+<p>
+Minecraft is a trademark of Mojang Studios. Users are responsible for how they use Iris Shaders and for ensuring compatibility with their specific Minecraft version, mod loader, and shader packs.
+</p>
+
+<br>
+
+<p>
+Performance results vary depending on hardware configuration, driver versions, shader pack choice, and other installed mods. The information provided on this website is for informational purposes only.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2026 Iris Shaders Guide. Independent resource. Not affiliated with the Iris Shaders team or Mojang.
+</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://a777.lt/zi5nhn">
+Download Iris Shaders
+</a>
+
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
